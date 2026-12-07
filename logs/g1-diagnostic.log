@@ -1,0 +1,64 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_local_commercial_model[unitree_g1] ____________________
+
+name = 'unitree_g1'
+
+    @pytest.mark.parametrize('name', ['asimov_v1','booster_t2','unitree_r1','unitree_g1','unitree_go1'])
+    def test_local_commercial_model(name):
+        catalog = ROOT / 'robots/local-models.json'
+        config = json.loads(catalog.read_text())[name]
+        path = (catalog.parent / config['path']).resolve()
+        if not path.exists():
+            pytest.skip(f'Local model source unavailable: {path}')
+>       robot = Robot(path, name, config)
+
+tests/test_studio.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simulation/model.py:22: in __init__
+    source = ET.parse(path).getroot()
+/usr/lib/python3.10/xml/etree/ElementTree.py:1222: in parse
+    tree.parse(source, parser)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <xml.etree.ElementTree.ElementTree object at 0x7fd0f1510ee0>
+source = <_io.BufferedReader name='/mnt/d/Unitree_R1_dance_CMU/source/unitree_mujoco/unitree_robots/g1/scene.xml'>
+parser = <xml.etree.ElementTree.XMLParser object at 0x7fd182386950>
+
+    def parse(self, source, parser=None):
+        """Load external XML document into element tree.
+    
+        *source* is a file name or file object, *parser* is an optional parser
+        instance that defaults to XMLParser.
+    
+        ParseError is raised if the parser fails to parse the document.
+    
+        Returns the root element of the given source document.
+    
+        """
+        close_source = False
+        if not hasattr(source, "read"):
+            source = open(source, "rb")
+            close_source = True
+        try:
+            if parser is None:
+                # If no parser was specified, create a default XMLParser
+                parser = XMLParser()
+                if hasattr(parser, '_parse_whole'):
+                    # The default XMLParser, when it comes from an accelerator,
+                    # can define an internal _parse_whole API for efficiency.
+                    # It can be used to parse the whole source without feeding
+                    # it with chunks.
+>                   self._root = parser._parse_whole(source)
+E                   xml.etree.ElementTree.ParseError: not well-formed (invalid token): line 25, column 1
+
+/usr/lib/python3.10/xml/etree/ElementTree.py:580: ParseError
+=============================== warnings summary ===============================
+.venv/lib/python3.10/site-packages/fastapi/testclient.py:1
+  /home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_studio.py::test_local_commercial_model[unitree_g1] - xml.et...
+1 failed, 16 deselected, 1 warning in 2.13s

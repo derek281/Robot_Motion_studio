@@ -1,0 +1,4 @@
+# Optional external integration reference. The Studio runtime uses no ROS packages.
+ros-humble-trajectory-msgs=4.9.1-1jammy.20260605.123343
+ros-humble-ros2-control=2.54.0-1jammy.20260612.071949
+ros-humble-joint-trajectory-controller=2.53.1-1jammy.20260611.085003

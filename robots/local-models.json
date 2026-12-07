@@ -1,0 +1,31 @@
+{
+  "asimov_v1": {
+    "name": "Asimov V1",
+    "version": "local-original",
+    "path": "/mnt/d/01.complete/00.MyProject/robot_project/02_OFFLINE_PACKAGE_LIBRARY/sim-model/xmls/asimov.xml",
+    "mesh_directory": "/mnt/d/01.complete/00.MyProject/robot_project/02_OFFLINE_PACKAGE_LIBRARY/sim-model/assets/meshes"
+  },
+  "booster_t2": {
+    "name": "Booster T2",
+    "version": "local-31dof",
+    "path": "../../Booster_T2/Booster_T2/assets/booster_assets/robots/T2/T2_31dof/T2_31dof.xml"
+  },
+  "unitree_r1": {
+    "name": "Unitree R1",
+    "version": "local-scene",
+    "path": "/mnt/d/Unitree_R1_dance_CMU/source/unitree_mujoco/unitree_robots/r1/scene.xml"
+  },
+  "unitree_g1": {
+    "name": "Unitree G1",
+    "version": "local-scene",
+    "path": "/mnt/d/Unitree_R1_dance_CMU/source/unitree_mujoco/unitree_robots/g1/scene.xml"
+  },
+  "unitree_go1": {
+    "name": "Unitree Go1",
+    "version": "local-urdf",
+    "path": "/mnt/d/Unitree_R1_dance_CMU/source/unitree_ros/robots/go1_description/urdf/go1.urdf",
+    "package_paths": {
+      "go1_description": "/mnt/d/Unitree_R1_dance_CMU/source/unitree_ros/robots/go1_description"
+    }
+  }
+}

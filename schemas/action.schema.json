@@ -1,0 +1,201 @@
+{
+  "$defs": {
+    "Keyframe": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "time": {
+          "maximum": 300,
+          "minimum": 0,
+          "title": "Time",
+          "type": "number"
+        },
+        "qpos": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Qpos",
+          "type": "array"
+        },
+        "velocity": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Velocity"
+        },
+        "acceleration": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceleration"
+        },
+        "contacts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contacts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "time",
+        "qpos"
+      ],
+      "title": "Keyframe",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "model_checksum": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Checksum",
+      "type": "string"
+    },
+    "joint_names": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Joint Names",
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "modified_at": {
+      "format": "date-time",
+      "title": "Modified At",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "time_unit": {
+      "const": "s",
+      "default": "s",
+      "title": "Time Unit",
+      "type": "string"
+    },
+    "joint_units": {
+      "items": {
+        "enum": [
+          "rad",
+          "m"
+        ],
+        "type": "string"
+      },
+      "title": "Joint Units",
+      "type": "array"
+    },
+    "interpolation": {
+      "default": "quintic",
+      "enum": [
+        "linear",
+        "cubic",
+        "quintic",
+        "cubic_spline",
+        "b_spline"
+      ],
+      "title": "Interpolation",
+      "type": "string"
+    },
+    "sample_rate": {
+      "default": 60,
+      "exclusiveMinimum": 0,
+      "maximum": 240,
+      "title": "Sample Rate",
+      "type": "number"
+    },
+    "duration": {
+      "maximum": 300,
+      "minimum": 0,
+      "title": "Duration",
+      "type": "number"
+    },
+    "keyframes": {
+      "items": {
+        "$ref": "#/$defs/Keyframe"
+      },
+      "maxItems": 1000,
+      "minItems": 2,
+      "title": "Keyframes",
+      "type": "array"
+    },
+    "validation": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Validation"
+    }
+  },
+  "required": [
+    "name",
+    "robot_id",
+    "model_version",
+    "model_checksum",
+    "joint_names",
+    "joint_units",
+    "duration",
+    "keyframes"
+  ],
+  "title": "Action",
+  "type": "object"
+}

@@ -1,0 +1,7 @@
+# Studio action format 1.0
+
+The action and pose schemas are in schemas/. The model ID, version, checksum and editable joint order must all match the active simulation session. The checksum incorporates the source file plus the compiled MuJoCo binary. Different engine builds can yield distinct checksums. Timestamps in the action are seconds from zero and strictly increasing. IDs are UUIDs. Records include created and modified timestamps.
+
+Keyframe qpos follows MuJoCo generalized position order for the pinned model, including translation and scalar-first quaternions for free joints. Scalar revolute and prismatic coordinates use radians and meters. Optional velocity and acceleration arrays use qpos indexing for scalar polynomial boundary constraints. Normalized quaternion derivatives are not emitted as angular rates. Keyframes may include contact labels for authoring. These labels do not constrain physics.
+
+Linear, cubic Hermite, quintic, natural cubic spline and B-spline interpolation are supported. Cubic and quintic keyframes default to zero endpoint derivatives unless specified. Native JSON carries validation results. CSV uses named scalar joints. The MuJoCo export contains times and full qpos. ROS 2 JointTrajectory-compatible JSON contains named scalar joints and duration stamps. This artifact can be consumed by a separate authorized executor. Importing and exporting in Studio does not publish ROS messages.

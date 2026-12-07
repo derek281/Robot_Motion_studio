@@ -1,0 +1,19 @@
+INFO:     Started server process [903655]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18769 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54782 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54790 - "GET /assets/index-9BmRtSxG.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54782 - "GET /assets/index-DSf7KwtI.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54790 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54782 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54782 - "GET /api/poses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54790 - "GET /api/actions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54790 - "POST /api/sessions/asimov_v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54790 - "GET /api/session/95b82ea0-163f-436b-94fa-c63650442a77/scene HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36886 - "WebSocket /api/session/95b82ea0-163f-436b-94fa-c63650442a77/ws" [accepted]
+INFO:     connection open
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [903655]

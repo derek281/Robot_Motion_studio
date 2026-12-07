@@ -1,0 +1,11 @@
+# Reusable components
+
+| Classification | Candidate and qualification |
+|---|---|
+| Directly reusable | Evaluate the standalone viewport camera controls and pure numeric formatting from the dashboard UI for extraction after source licensing is confirmed. Reuse existing model assets and test fixtures as read-only reference inputs when their provenance permits. |
+| Reusable after generalization | Extract the named-qpos and forward-kinematics pattern from `pose_stability_preview.py`, pure interpolation behavior from `runtime.py`, debounced numerical editing from `MotionsTab.tsx`, and isolated Three.js geometry/camera rendering from `HumanoidMujocoRuntime.ts`. Replace hard-coded joint lists and Asimov URL loading with model metadata. Rework reusable API and trajectory-contract assertions for Studio's independent API. |
+| Robot-specific adapter | Map Asimov joint order, groups, signs, mirror rules, support bodies and actuator conventions in its robot package. Convert legacy ordered pose/step records with an explicit unit, initial-frame and duration policy. Keep the ROS action executor, position gate and controller integration external through the Asimov adapter. |
+| New development | Universal importer and joint classification, asset packaging/fingerprints, independent session and API contracts, model-pinned pose/action schemas, keyframe timeline and undo, derivative and constraint analysis, and geometry-aware retargeting. |
+| Unsuitable for core reuse | Dashboard-wide app startup and hardware service dependencies, built `dist/` and ROS workspace outputs as source dependencies, fixed Asimov joint controls and legacy SQLite schema as the universal storage contract, and dual browser simulation as an authority. |
+
+No code or assets were extracted in Phase 01. ROS package declarations identify `humanoid_mujoco`, `humanoid_description` and `humanoid_safety` as Apache-2.0 and `humanoid_motion_library` as Proprietary. Confirm file-level rights for frontend/backend source and separate redistribution terms for meshes and models. Track source commit, file, license and required notices for every extraction. Use behavioral reference and original implementations where permission to copy is unverified.

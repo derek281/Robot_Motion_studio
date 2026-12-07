@@ -1,0 +1,26 @@
+[1207/093145.843:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:202] LockFileEx: Incorrect function. (0x1)
+[1207/093145.859:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:202] LockFileEx: Incorrect function. (0x1)
+[1207/093145.875:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:202] LockFileEx: Incorrect function. (0x1)
+[1207/093145.906:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:202] LockFileEx: Incorrect function. (0x1)
+[1207/093146.109:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:202] LockFileEx: Incorrect function. (0x1)
+[1207/093146.156:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:202] LockFileEx: Incorrect function. (0x1)
+[15180:27560:1207/093146.301:ERROR:components\segmentation_platform\internal\database\ukm_database_backend.cc:142] Failed to open UKM database: 0 database is locked
+[15180:28868:1207/093146.350:ERROR:content\browser\network_sandbox.cc:422] Failed to grant sandbox access to cache directory \\wsl.localhost\ubuntu_windev\home\member1\robot_project\robot_motionn_studio\runtime\browser-verify\Default\Cache\Cache_Data: Incorrect function. (0x1)
+[15180:28868:1207/093146.381:ERROR:content\browser\network_sandbox.cc:342] Failed to grant sandbox access to SharedDictionary directory \\wsl.localhost\ubuntu_windev\home\member1\robot_project\robot_motionn_studio\runtime\browser-verify\Default\Shared Dictionary: Incorrect function. (0x1)
+[1207/093146.397:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:202] LockFileEx: Incorrect function. (0x1)
+[15180:28868:1207/093146.397:ERROR:content\browser\network_sandbox.cc:541] Failed to grant sandbox access to network context data directory \\wsl.localhost\ubuntu_windev\home\member1\robot_project\robot_motionn_studio\runtime\browser-verify\Default\Network: Incorrect function. (0x1)
+[15180:27560:1207/093146.444:ERROR:components\password_manager\core\browser\password_store\login_database.cc:1128] Unable to open the password store database.
+[15180:16124:1207/093146.444:ERROR:components\password_manager\core\browser\password_store\login_database.cc:1128] Unable to open the password store database.
+[15180:16124:1207/093146.444:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:78] Could not create/open login database.
+[15180:27560:1207/093146.444:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:78] Could not create/open login database.
+[1207/093146.506:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:202] LockFileEx: Incorrect function. (0x1)
+[1207/093146.616:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:202] LockFileEx: Incorrect function. (0x1)
+[1207/093146.756:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:202] LockFileEx: Incorrect function. (0x1)
+[15180:27724:1207/093146.772:ERROR:components\history\core\browser\top_sites_backend.cc:77] Failed to initialize database.
+[15180:6788:1207/093146.803:ERROR:content\browser\network_sandbox_grant_result_helper.cc:108] Encountered error while migrating network context data or granting sandbox access for \\wsl.localhost\ubuntu_windev\home\member1\robot_project\robot_motionn_studio\runtime\browser-verify\Default\Network. Result: 6: The operation completed successfully. (0x0)
+[15180:28008:1207/093146.823:ERROR:content\browser\network_sandbox.cc:541] Failed to grant sandbox access to network context data directory \\wsl.localhost\ubuntu_windev\home\member1\robot_project\robot_motionn_studio\runtime\browser-verify\Default\Safe Browsing Network: Incorrect function. (0x1)
+[15180:6788:1207/093146.832:ERROR:content\browser\network_sandbox_grant_result_helper.cc:108] Encountered error while migrating network context data or granting sandbox access for \\wsl.localhost\ubuntu_windev\home\member1\robot_project\robot_motionn_studio\runtime\browser-verify\Default\Safe Browsing Network. Result: 6: The operation completed successfully. (0x0)
+[15180:27668:1207/093146.928:ERROR:storage\browser\quota\quota_database.cc:975] Could not open the quota database, resetting.
+[15180:27668:1207/093147.260:ERROR:storage\browser\quota\quota_database.cc:975] Could not open the quota database, resetting.
+[15180:27668:1207/093147.603:ERROR:storage\browser\quota\quota_database.cc:980] Failed to reset the quota database.
+[15180:27668:1207/093147.603:ERROR:storage\browser\quota\quota_database.cc:980] Failed to reset the quota database.

@@ -1,0 +1,145 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.7.0 -- /home/member1/robot_project/robot_motionn_studio/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/member1/robot_project/robot_motionn_studio
+plugins: anyio-4.16.0
+collecting ... collected 17 items / 1 deselected / 16 selected
+
+tests/test_studio.py::test_transaction_and_joint_limit PASSED            [  6%]
+tests/test_studio.py::test_interpolation_derivatives[linear] PASSED      [ 12%]
+tests/test_studio.py::test_interpolation_derivatives[cubic] PASSED       [ 18%]
+tests/test_studio.py::test_interpolation_derivatives[quintic] PASSED     [ 25%]
+tests/test_studio.py::test_interpolation_derivatives[cubic_spline] PASSED [ 31%]
+tests/test_studio.py::test_interpolation_derivatives[b_spline] PASSED    [ 37%]
+tests/test_studio.py::test_quintic_boundary_constraints PASSED           [ 43%]
+tests/test_studio.py::test_collision_and_dynamic_tracking PASSED         [ 50%]
+tests/test_studio.py::test_ik_respects_model_coordinates PASSED          [ 56%]
+tests/test_studio.py::test_mimic_and_fixed_urdf PASSED                   [ 62%]
+tests/test_studio.py::test_free_qpos_addresses_and_hemisphere PASSED     [ 68%]
+tests/test_studio.py::test_local_commercial_model[asimov_v1] PASSED      [ 75%]
+tests/test_studio.py::test_local_commercial_model[booster_t2] PASSED     [ 81%]
+tests/test_studio.py::test_local_commercial_model[unitree_r1] PASSED     [ 87%]
+tests/test_studio.py::test_local_commercial_model[unitree_g1] FAILED     [ 93%]
+tests/test_studio.py::test_local_commercial_model[unitree_go1] FAILED    [100%]
+
+=================================== FAILURES ===================================
+___________________ test_local_commercial_model[unitree_g1] ____________________
+
+name = 'unitree_g1'
+
+    @pytest.mark.parametrize('name', ['asimov_v1','booster_t2','unitree_r1','unitree_g1','unitree_go1'])
+    def test_local_commercial_model(name):
+        catalog = ROOT / 'robots/local-models.json'
+        config = json.loads(catalog.read_text())[name]
+        path = (catalog.parent / config['path']).resolve()
+        if not path.exists():
+            pytest.skip(f'Local model source unavailable: {path}')
+>       robot = Robot(path, name, config)
+
+tests/test_studio.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+simulation/model.py:22: in __init__
+    source = ET.parse(path).getroot()
+/usr/lib/python3.10/xml/etree/ElementTree.py:1222: in parse
+    tree.parse(source, parser)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <xml.etree.ElementTree.ElementTree object at 0x7f8ce2b76320>
+source = <_io.BufferedReader name='/mnt/d/Unitree_R1_dance_CMU/source/unitree_mujoco/unitree_robots/g1/scene.xml'>
+parser = <xml.etree.ElementTree.XMLParser object at 0x7f8ce2b3fbe0>
+
+    def parse(self, source, parser=None):
+        """Load external XML document into element tree.
+    
+        *source* is a file name or file object, *parser* is an optional parser
+        instance that defaults to XMLParser.
+    
+        ParseError is raised if the parser fails to parse the document.
+    
+        Returns the root element of the given source document.
+    
+        """
+        close_source = False
+        if not hasattr(source, "read"):
+            source = open(source, "rb")
+            close_source = True
+        try:
+            if parser is None:
+                # If no parser was specified, create a default XMLParser
+                parser = XMLParser()
+                if hasattr(parser, '_parse_whole'):
+                    # The default XMLParser, when it comes from an accelerator,
+                    # can define an internal _parse_whole API for efficiency.
+                    # It can be used to parse the whole source without feeding
+                    # it with chunks.
+>                   self._root = parser._parse_whole(source)
+E                   xml.etree.ElementTree.ParseError: not well-formed (invalid token): line 25, column 1
+
+/usr/lib/python3.10/xml/etree/ElementTree.py:580: ParseError
+___________________ test_local_commercial_model[unitree_go1] ___________________
+
+name = 'unitree_go1'
+
+    @pytest.mark.parametrize('name', ['asimov_v1','booster_t2','unitree_r1','unitree_g1','unitree_go1'])
+    def test_local_commercial_model(name):
+        catalog = ROOT / 'robots/local-models.json'
+        config = json.loads(catalog.read_text())[name]
+        path = (catalog.parent / config['path']).resolve()
+        if not path.exists():
+            pytest.skip(f'Local model source unavailable: {path}')
+        robot = Robot(path, name, config)
+        assert robot.model.nmesh > 0
+        assert robot.controls
+        geometry = robot.scene()
+        assert len(geometry['geoms']) == len(robot.snapshot()['transforms'])
+        values = robot.snapshot()['positions']
+>       assert robot.apply(values)['positions'] == values
+
+tests/test_studio.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <simulation.model.Robot object at 0x7f8ce2a6e680>
+updates = {'FR_hip_joint': 0.0, 'FR_thigh_joint': 0.0, 'FR_calf_joint': 0.0, 'FL_hip_joint': 0.0, ...}
+qpos = None, expected = None
+
+    def apply(self, updates=None, *, qpos=None, expected=None):
+        with self.lock:
+            if expected is not None and expected != self.revision:
+                raise ValueError(f'Stale revision. Current revision is {self.revision}')
+            candidate = np.array(qpos, dtype=float) if qpos is not None else self.data.qpos.copy()
+            if candidate.shape != (self.model.nq,) or not np.isfinite(candidate).all():
+                raise ValueError('Invalid qpos vector')
+            for name, value in (updates or {}).items():
+                if name not in self.controls or not np.isfinite(value):
+                    raise ValueError(f'Invalid independent coordinate: {name}')
+                candidate[self.controls[name]['qpos']] = value
+            self._apply_dependencies(candidate)
+            for joint in self.joints:
+                address = joint['qpos']
+                bounds = joint['range']
+                if bounds and joint['kind'] in {'hinge', 'slide', 'continuous'}:
+                    if not bounds[0] - 1e-9 <= candidate[address] <= bounds[1] + 1e-9:
+>                       raise ValueError(f'{joint["name"]} exceeds its model position limit')
+E                       ValueError: FR_calf_joint exceeds its model position limit
+
+simulation/model.py:188: ValueError
+=============================== warnings summary ===============================
+.venv/lib/python3.10/site-packages/fastapi/testclient.py:1
+  /home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+  /home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/numpy/matrixlib/defmatrix.py:70: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    return matrix(data, dtype=dtype, copy=False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_studio.py::test_local_commercial_model[unitree_g1] - xml.etree.ElementTree.ParseError: not well-formed (invalid token): line 25, column 1
+FAILED tests/test_studio.py::test_local_commercial_model[unitree_go1] - ValueError: FR_calf_joint exceeds its model position limit
+=========== 2 failed, 14 passed, 1 deselected, 8 warnings in 27.68s ============

@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.7.0 -- /home/member1/robot_project/robot_motionn_studio/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/member1/robot_project/robot_motionn_studio
+plugins: anyio-4.16.0
+collecting ... collected 17 items / 16 deselected / 1 selected
+
+tests/test_studio.py::test_rest_websocket_pose_action_and_export Timeout (0:00:08)!
+Thread 0x00007f7d6b12f640 (most recent call first):
+  File "/usr/lib/python3.10/selectors.py", line 469 in select
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 1871 in _run_once
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 603 in run_forever
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 636 in run_until_complete
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 216 in run
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2621 in run
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/anyio/_core/_eventloop.py", line 83 in run
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/anyio/from_thread.py", line 639 in run_blocking_portal
+  File "/usr/lib/python3.10/threading.py", line 953 in run
+  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f7dfe2071c0 (most recent call first):
+  File "/usr/lib/python3.10/threading.py", line 320 in wait
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 453 in result
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2853 in run_sync_from_thread
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/anyio/from_thread.py", line 119 in run_sync
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/anyio/from_thread.py", line 310 in _spawn_task_from_thread
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/anyio/from_thread.py", line 485 in start_task_soon
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/starlette/testclient.py", line 516 in __enter__
+  File "/home/member1/robot_project/robot_motionn_studio/tests/test_studio.py", line 111 in test_rest_websocket_pose_action_and_export
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/python.py", line 167 in pytest_pyfunc_call
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/python.py", line 1707 in runtest
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/runner.py", line 184 in pytest_runtest_call
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/runner.py", line 250 in <lambda>
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/runner.py", line 361 in from_call
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/runner.py", line 249 in call_and_report
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/runner.py", line 139 in runtestprotocol
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/runner.py", line 118 in pytest_runtest_protocol
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/main.py", line 408 in pytest_runtestloop
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/main.py", line 384 in _main
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/main.py", line 330 in wrap_session
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/main.py", line 377 in pytest_cmdline_main
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/config/__init__.py", line 229 in _main
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/_pytest/config/__init__.py", line 253 in _console_main
+  File "/home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/pytest/__main__.py", line 9 in <module>
+  File "/usr/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/usr/lib/python3.10/runpy.py", line 196 in _run_module_as_main

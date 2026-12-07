@@ -1,0 +1,74 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "model_checksum": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Checksum",
+      "type": "string"
+    },
+    "joint_names": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Joint Names",
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "modified_at": {
+      "format": "date-time",
+      "title": "Modified At",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "qpos": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Qpos",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "robot_id",
+    "model_version",
+    "model_checksum",
+    "joint_names",
+    "qpos"
+  ],
+  "title": "Pose",
+  "type": "object"
+}

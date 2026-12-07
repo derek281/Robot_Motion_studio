@@ -1,0 +1,14 @@
+..................                                                       [100%]
+=============================== warnings summary ===============================
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+tests/test_studio.py::test_local_commercial_model[unitree_go1]
+  /home/member1/robot_project/robot_motionn_studio/.venv/lib/python3.10/site-packages/numpy/matrixlib/defmatrix.py:70: PendingDeprecationWarning: the matrix subclass is not the recommended way to represent matrices or deal with linear algebra (see https://docs.scipy.org/doc/numpy/user/numpy-for-matlab-users.html). Please adjust your code to use regular ndarray.
+    return matrix(data, dtype=dtype, copy=False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 7 warnings in 20.81s
