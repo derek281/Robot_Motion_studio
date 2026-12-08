@@ -31,7 +31,7 @@ function geometry(spec, meshes) {
   return null;
 }
 
-export function Viewport({ scene, state, selected, onSelect, model }) {
+export function Viewport({ scene, state, selected, onSelect, model, t }) {
   const host = useRef<HTMLDivElement>(null);
   const runtime = useRef(null);
   const current = useRef({ state, selected, onSelect });
@@ -198,16 +198,16 @@ export function Viewport({ scene, state, selected, onSelect, model }) {
   useEffect(() => { runtime.current?.overlays(overlays); }, [overlays, scene]);
 
   return <section className="viewport">
-    <div className="viewport-heading"><strong>Simulation (MuJoCo)</strong><span>Kinematics</span></div>
+    <div className="viewport-heading"><strong>{t('Simulation (MuJoCo)')}</strong><span>{t('Kinematics')}</span></div>
     <div className="viewport-tools">
-      <button type="button" onClick={() => runtime.current?.fit()}>Fit</button>
-      <select aria-label="Camera view" value={view} onChange={event => setView(event.target.value)}>
-        {['Perspective','Orthographic','Front','Side','Top'].map(name => <option key={name}>{name}</option>)}
+      <button type="button" onClick={() => runtime.current?.fit()}>{t('Fit')}</button>
+      <select aria-label={t('Camera view')} value={view} onChange={event => setView(event.target.value)}>
+        {['Perspective','Orthographic','Front','Side','Top'].map(name => <option key={name} value={name}>{t(name)}</option>)}
       </select>
-      {Object.keys(overlays).map(name => <button aria-pressed={overlays[name]} key={name} onClick={() => setOverlays(value => ({...value,[name]: !value[name]}))}>{name === 'com' ? 'COM' : name}</button>)}
+      {Object.keys(overlays).map(name => <button aria-pressed={overlays[name]} key={name} onClick={() => setOverlays(value => ({...value,[name]: !value[name]}))}>{t(name === 'com' ? 'COM' : name)}</button>)}
     </div>
-    <div ref={host} className="canvas" aria-label="MuJoCo robot viewport" />
-    {(!model || error) && <div className="viewport-message">{error || 'Open a local robot model'}</div>}
-    {model && !error && <div className="viewport-caption">{model.name} <span>·</span> {model.links.length - 1} links <span>·</span> {state?.contacts.length ?? 0} contacts</div>}
+    <div ref={host} className="canvas" aria-label={t('MuJoCo robot viewport')} />
+    {(!model || error) && <div className="viewport-message">{t(error || 'Open a local robot model')}</div>}
+    {model && !error && <div className="viewport-caption">{model.name} <span>·</span> {t('{count} links', {count:model.links.length - 1})} <span>·</span> {t('{count} contacts', {count:state?.contacts.length ?? 0})}</div>}
   </section>;
 }

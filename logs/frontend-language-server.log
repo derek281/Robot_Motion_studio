@@ -1,0 +1,28 @@
+INFO:     Started server process [909586]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18770 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54886 - "GET /locale-smoke.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "GET /assets/index-DKEEsAv7.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54888 - "GET /assets/index-BG8zxzZL.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54888 - "GET /api/poses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "GET /api/actions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "POST /api/sessions/asimov_v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "GET /api/session/a32fddcf-ffb4-4f47-ba99-fb22a5045719/scene HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54908 - "WebSocket /api/session/a32fddcf-ffb4-4f47-ba99-fb22a5045719/ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54886 - "GET /?locale-reload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54904 - "GET /api/actions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "GET /api/poses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "POST /api/sessions/asimov_v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "GET /api/session/4641b88f-8ac2-4e9c-a130-603db70cc77f/scene HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45486 - "WebSocket /api/session/4641b88f-8ac2-4e9c-a130-603db70cc77f/ws" [accepted]
+INFO:     connection open
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [909586]
